@@ -23,7 +23,7 @@
 %define service_name   %{name}
 %define service_home   %{_cachedir}/%{service_name}
 
-%define nginx_version       1.30.7
+%define nginx_version       1.30.8
 %define lua_module_ver      0.10.32rc7
 %define lua_resty_core_ver  0.1.35rc2
 %define lua_resty_lru_ver   0.15
@@ -35,7 +35,7 @@
 
 # 1. Open https://chromiumdash.appspot.com/releases?platform=Linux and note the latest stable version.
 # 2. Open https://chromium.googlesource.com/chromium/src/+/refs/tags/<version>/DEPS and note <boringssl_revision>.
-%define boring_commit  ea9f3a34c3977144c45d272be81842fd891a0bdb
+%define boring_commit  7968531b8f882e3ab4c38fac8d8674231f40442e
 
 ################################################################################
 
@@ -570,6 +570,10 @@ rm -rf %{buildroot}
 ################################################################################
 
 %changelog
+* Wed Dec 09 2026 Anton Novojilov <andy@essentialkaos.com> - 1.30.8-0
+- Nginx updated to 1.30.8 with fixes for CVE-2026-132779
+- BoringSSL updated to the latest stable version for Chromium
+
 * Wed Nov 18 2026 Anton Novojilov <andy@essentialkaos.com> - 1.30.7-0
 - Nginx updated to 1.30.7 with fixes for CVE-2026-123634, CVE-2026-123007,
   CVE-2026-121810, CVE-2026-123633, CVE-2026-118899, CVE-2026-113425,

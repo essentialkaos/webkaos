@@ -23,7 +23,7 @@
 %define service_name   %{name}
 %define service_home   %{_cachedir}/%{service_name}
 
-%define nginx_version       1.30.8
+%define nginx_version       1.30.9
 %define lua_module_ver      0.10.32rc7
 %define lua_resty_core_ver  0.1.35rc2
 %define lua_resty_lru_ver   0.15
@@ -570,6 +570,10 @@ rm -rf %{buildroot}
 ################################################################################
 
 %changelog
+* Thu Dec 10 2026 Anton Novojilov <andy@essentialkaos.com> - 1.30.9-0
+- Nginx updated to 1.30.9 with fixes for CVE-2026-137663, CVE-2026-141128,
+  CVE-2026-141132, CVE-2026-141133, CVE-2026-141135, CVE-2026-141138
+
 * Wed Dec 09 2026 Anton Novojilov <andy@essentialkaos.com> - 1.30.8-0
 - Nginx updated to 1.30.8 with fixes for CVE-2026-132779
 - BoringSSL updated to the latest stable version for Chromium
